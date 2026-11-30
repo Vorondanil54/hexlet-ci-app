@@ -4,6 +4,7 @@ on: push
 
 jobs:
   check:
+    name: Testing
     runs-on: ubuntu-26.04
 
     steps:

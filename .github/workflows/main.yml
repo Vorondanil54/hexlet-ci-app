@@ -13,7 +13,6 @@ jobs:
     runs-on: ubuntu-26.04
 
     steps:
-      - run: exit 1
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
       - run: mise run setup

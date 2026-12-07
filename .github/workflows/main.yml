@@ -8,30 +8,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  lint:
-    name: Lint
+  parallel:
+    name: Parallel job
     runs-on: ubuntu-26.04
 
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
+      - uses: actions/checkout@v7
+      - uses: jdx/mise-action@v5
+
       - run: mise run setup
-      - run: mise run lint
-
-  test:
-    name: Test
-    runs-on: ubuntu-26.04
-
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.5.0
-      - run: mise run setup
-      - run: mise run test
-
-  verify:
-    name: CI result
-    needs: [lint, test]
-    runs-on: ubuntu-26.04
-
-    steps:
-      - run: echo "All checks passed :3"
+      - parallel:
+        - name: Lint
+          run: mise run lint
+        - name: Test
+          run: mise run test
+      - name: Completed
+        run: echo 'All checks passed :3'

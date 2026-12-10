@@ -77,6 +77,10 @@ jobs:
           WORKFLOW_NAME: ${{ github.workflow }}
         run: printf '%s\n' "$LABEL" "$EVENT_NAME" "$WORKFLOW_NAME"
 
+      - name: Test manual workflow start
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo 'This step was started manually'
+
       - name: Show step value
         env:
           CHECK_LABEL: local-step

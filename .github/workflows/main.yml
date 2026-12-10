@@ -88,3 +88,9 @@ jobs:
 
       - name: Show workflow value again
         run: printf '%s\n' "$CHECK_LABEL"
+
+      - name: Run tests
+        run: mise run test
+      - name: Check failure
+        if: ${{ failure() }}
+        run: echo 'Some check failed!! Open the failed steps log and inspect everything inside it.'

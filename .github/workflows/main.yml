@@ -58,6 +58,7 @@ jobs:
         cancel: server
 
   inspect:
+    name: Variables inspect
     runs-on: ubuntu-26.04
     env:
       DEBUG: "1"

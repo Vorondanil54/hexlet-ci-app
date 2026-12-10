@@ -68,6 +68,12 @@ jobs:
           printf '%s\n' "$CHECK_LABEL"
           printf '%s\n' "$GITHUB_WORKFLOW"
           printf '%s\n' "$DEBUG"
+      - name: Show run information
+        env:
+          LABEL: ${{ vars.CI_LABEL || 'training' }}
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: printf '%s\n' "$LABEL" "$EVENT_NAME" "$WORKFLOW_NAME"
       - name: Show step value
         env:
           CHECK_LABEL: local-step

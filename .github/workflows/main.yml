@@ -67,7 +67,7 @@ jobs:
         run: |
           printf '%s\n' "$CHECK_LABEL"
           printf '%s\n' "$GITHUB_WORKFLOW"
-          printg '%s\n' "$DEBUG"
+          printf '%s\n' "$DEBUG"
       - name: Show step value
         env:
           CHECK_LABEL: local-step

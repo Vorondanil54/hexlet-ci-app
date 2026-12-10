@@ -1,11 +1,9 @@
 name: CI
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
+on: [push, pull_request, workflow_dispatch]
+
+env:
+  CHECK_LABEL: training
 
 permissions:
   contents: read
@@ -58,3 +56,44 @@ jobs:
         run: test "$(curl --fail --silent http://127.0.0.1:3000/)" = ready
       - name: Stop demo server
         cancel: server
+
+  inspect:
+    name: Variables inspect
+    runs-on: ubuntu-26.04
+    env:
+      DEBUG: "1"
+
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.6.0
+
+      - name: Show workflow values
+        run: |
+          printf '%s\n' "$CHECK_LABEL"
+          printf '%s\n' "$GITHUB_WORKFLOW"
+          printf '%s\n' "$DEBUG"
+
+      - name: Show run information
+        env:
+          LABEL: ${{ vars.CI_LABEL || 'training' }}
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+        run: printf '%s\n' "$LABEL" "$EVENT_NAME" "$WORKFLOW_NAME"
+
+      - name: Test manual workflow start
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        run: echo 'This step was started manually'
+
+      - name: Show step value
+        env:
+          CHECK_LABEL: local-step
+        run: printf '%s\n' "$CHECK_LABEL"
+
+      - name: Show workflow value again
+        run: printf '%s\n' "$CHECK_LABEL"
+
+      - name: Run tests
+        run: mise run test
+      - name: Check failure
+        if: ${{ failure() }}
+        run: echo 'Some check failed!! Open the failed steps log and inspect everything inside it.'

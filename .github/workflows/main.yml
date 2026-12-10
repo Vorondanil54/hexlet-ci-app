@@ -64,6 +64,9 @@ jobs:
       DEBUG: "1"
 
     steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.6.0
+
       - name: Show workflow values
         run: |
           printf '%s\n' "$CHECK_LABEL"

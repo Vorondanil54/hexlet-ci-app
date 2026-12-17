@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Define report name
-        id: report-name
+        id: report-meta
         run: echo 'name=test-report' >> "$GITHUB_OUTPUT"
 
       - uses: actions/checkout@v7.0.1

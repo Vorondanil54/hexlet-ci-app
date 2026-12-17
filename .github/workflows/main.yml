@@ -14,7 +14,14 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
 
+    outputs:
+      report-name: ${{ steps.report-meta.outputs.name }}
+
     steps:
+      - name: Define report name
+        id: report-name
+        run: echo 'name=test-report' >> "$GITHUB_OUTPUT"
+
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5.5.0
 
